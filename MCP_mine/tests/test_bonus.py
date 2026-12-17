@@ -36,6 +36,9 @@ async def main():
     item = json.loads(text)["id"]
     err, text = await call(staff, "update_quantity", {"item_id": item, "delta": 3})
     check("chained update", not err and json.loads(text)["quantity"] == 5)
+    err, text = await call(staff, "search_items", {"query": "test cable"})
+    check("search finds item", not err and "Test cable" in text)
+    check("low stock list", not (await call(staff, "list_low_stock"))[0])
     check("manager reads", not (await call(manager, "get_item", {"item_id": item}))[0])
     err, text = await call(manager, "update_quantity", {"item_id": item, "delta": 1})
     check("manager write denied", err and "403" in text)

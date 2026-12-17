@@ -1,0 +1,8 @@
+# Local run without Caddy/HTTPS: publishes the app and MCP on this machine only.
+services:
+  app:
+    ports: ["127.0.0.1:8000:8000"]
+  mcp:
+    environment:
+      MCP_DOMAIN: localhost
+    ports: ["127.0.0.1:8001:8001"]

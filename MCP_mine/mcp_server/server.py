@@ -40,7 +40,7 @@ async def api(ctx: Context, tool: str, method: str, path: str, **kw):
 async def search_items(ctx: Context, query: Annotated[str, Field(max_length=80)] = "",
                        category: Annotated[str, Field(max_length=40)] = "") -> dict:
     """Search inventory items by part of the name and/or exact category. Empty values list all items (read)."""
-    return await api(ctx, "GET", "/api/items", params={"q": query, "category": category})
+    return await api(ctx, "search_items", "GET", "/api/items", params={"q": query, "category": category})
 
 
 @mcp.tool()

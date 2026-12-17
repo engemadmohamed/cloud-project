@@ -19,14 +19,16 @@ flowchart LR
   App --> LLM[Gemini API]
 ```
 
+Repository: https://github.com/engemadmohamed/cloud-project
+
 ## Prerequisites and variables
 Docker Compose 2.24+, a DuckDNS subdomain, a Gemini API key. Variables are in `.env.example`:
 `MCP_DOMAIN`, `API_TOKENS` (`user:token`, create each with `openssl rand -hex 24`), `GEMINI_API_KEY`, `AGENT_MODEL`.
 
 ## Run locally
     cp .env.example .env    # replace every CHANGE_ME
-    docker compose -f compose.yaml -f compose.bonus.yaml up -d --build
-Caddy issues a certificate only for a public domain, so test local calls inside the Docker network.
+    docker compose -f compose.yaml -f compose.bonus.yaml -f compose.local.yaml up -d --build db app mcp
+App: `http://localhost:8000`, MCP: `http://localhost:8001/mcp`. Caddy is left out because certificates need a public domain.
 
 ## Deploy (AWS CloudShell)
 Deploy the core (`Milestone_C`) first, then:
@@ -47,7 +49,7 @@ MCP URL: `https://your-name.duckdns.org/mcp`
 `staff1` can read and write; `manager1` is read-only. Inventory is shared by the organisation, so access is scoped by role.
 
 ## Claude
-Settings, Connectors, add custom connector. URL as above; add request header `Authorization: Bearer <token>`.
+Settings, Connectors, add custom connector with the URL above. Sign-in method **API key**, Send as **Authorization: Bearer**, paste the token.
 
 ## Codex
     export INVENTORY_MCP_TOKEN="<token>"
