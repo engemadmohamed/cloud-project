@@ -1,0 +1,229 @@
+﻿
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPolicy operation: User: arn:aws:sts::<account-id>:assumed-role/voclabs/user-id=student@university.example is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy2-qlqafGdagh2A with an explicit deny in an identity-based policy: arn:aws:iam::<account-id>:policy/Pvoclabs1. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/dxaqdo5wrs3r7y9fs81pme1vt for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: dxaqdo5wrs3r7y9fs81pme1vt
+## arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy2-qlqafGdagh2A
+
+aws: [ERROR]: An error occurred (ParamValidation): argument --version-id: expected one argument
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPolicy operation: User: arn:aws:sts::<account-id>:assumed-role/voclabs/user-id=student@university.example is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy3-zs4e6RInIt6a with an explicit deny in an identity-based policy: arn:aws:iam::<account-id>:policy/Pvoclabs1. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/4h2f5llphv3ihb2lsoa96dynt for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 4h2f5llphv3ihb2lsoa96dynt
+## arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy3-zs4e6RInIt6a
+
+aws: [ERROR]: An error occurred (ParamValidation): argument --version-id: expected one argument
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPolicy operation: User: arn:aws:sts::<account-id>:assumed-role/voclabs/user-id=student@university.example is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy1-idpx8GuQZqaA with an explicit deny in an identity-based policy: arn:aws:iam::<account-id>:policy/Pvoclabs1. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/7947cslarv7ezjlln3mux56o7 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7947cslarv7ezjlln3mux56o7
+## arn:aws:iam::<account-id>:policy/c234022a5883450l19133604t1w<account-id>-VocLabPolicy1-idpx8GuQZqaA
+
+aws: [ERROR]: An error occurred (ParamValidation): argument --version-id: expected one argument
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+## arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ssm:DescribeAssociation",
+                "ssm:GetDeployablePatchSnapshotForInstance",
+                "ssm:GetDocument",
+                "ssm:DescribeDocument",
+                "ssm:GetManifest",
+                "ssm:GetParameter",
+                "ssm:GetParameters",
+                "ssm:ListAssociations",
+                "ssm:ListInstanceAssociations",
+                "ssm:PutInventory",
+                "ssm:PutComplianceItems",
+                "ssm:PutConfigurePackageResult",
+                "ssm:UpdateAssociationStatus",
+                "ssm:UpdateInstanceAssociationStatus",
+                "ssm:UpdateInstanceInformation"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ssmmessages:CreateControlChannel",
+                "ssmmessages:CreateDataChannel",
+                "ssmmessages:OpenControlChannel",
+                "ssmmessages:OpenDataChannel"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ec2messages:AcknowledgeMessage",
+                "ec2messages:DeleteMessage",
+                "ec2messages:FailMessage",
+                "ec2messages:GetEndpoint",
+                "ec2messages:GetMessages",
+                "ec2messages:SendReply"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+## arn:aws:iam::aws:policy/AmazonEKSClusterPolicy
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AmazonEKSClusterPolicy",
+            "Effect": "Allow",
+            "Action": [
+                "autoscaling:DescribeAutoScalingGroups",
+                "autoscaling:UpdateAutoScalingGroup",
+                "ec2:AttachVolume",
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:CreateRoute",
+                "ec2:CreateSecurityGroup",
+                "ec2:CreateTags",
+                "ec2:CreateVolume",
+                "ec2:DeleteRoute",
+                "ec2:DeleteSecurityGroup",
+                "ec2:DeleteVolume",
+                "ec2:DescribeInstances",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVpcs",
+                "ec2:DescribeDhcpOptions",
+                "ec2:DescribeNetworkInterfaces",
+                "ec2:DescribeAvailabilityZones",
+                "ec2:DetachVolume",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:ModifyVolume",
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:DescribeAccountAttributes",
+                "ec2:DescribeAddresses",
+                "ec2:DescribeInternetGateways",
+                "ec2:DescribeInstanceTopology",
+                "elasticloadbalancing:AddTags",
+                "elasticloadbalancing:ApplySecurityGroupsToLoadBalancer",
+                "elasticloadbalancing:AttachLoadBalancerToSubnets",
+                "elasticloadbalancing:ConfigureHealthCheck",
+                "elasticloadbalancing:CreateListener",
+                "elasticloadbalancing:CreateLoadBalancer",
+                "elasticloadbalancing:CreateLoadBalancerListeners",
+                "elasticloadbalancing:CreateLoadBalancerPolicy",
+                "elasticloadbalancing:CreateTargetGroup",
+                "elasticloadbalancing:DeleteListener",
+                "elasticloadbalancing:DeleteLoadBalancer",
+                "elasticloadbalancing:DeleteLoadBalancerListeners",
+                "elasticloadbalancing:DeleteTargetGroup",
+                "elasticloadbalancing:DeregisterInstancesFromLoadBalancer",
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:DescribeListeners",
+                "elasticloadbalancing:DescribeLoadBalancerAttributes",
+                "elasticloadbalancing:DescribeLoadBalancerPolicies",
+                "elasticloadbalancing:DescribeLoadBalancers",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "elasticloadbalancing:DetachLoadBalancerFromSubnets",
+                "elasticloadbalancing:ModifyListener",
+                "elasticloadbalancing:ModifyLoadBalancerAttributes",
+                "elasticloadbalancing:ModifyTargetGroup",
+                "elasticloadbalancing:ModifyTargetGroupAttributes",
+                "elasticloadbalancing:RegisterInstancesWithLoadBalancer",
+                "elasticloadbalancing:RegisterTargets",
+                "elasticloadbalancing:SetLoadBalancerPoliciesForBackendServer",
+                "elasticloadbalancing:SetLoadBalancerPoliciesOfListener",
+                "kms:DescribeKey"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AmazonEKSClusterPolicySLRCreate",
+            "Effect": "Allow",
+            "Action": "iam:CreateServiceLinkedRole",
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "iam:AWSServiceName": "elasticloadbalancing.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "AmazonEKSClusterPolicyENIDelete",
+            "Effect": "Allow",
+            "Action": "ec2:DeleteNetworkInterface",
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "ec2:ResourceTag/eks:eni:owner": "amazon-vpc-cni"
+                }
+            }
+        }
+    ]
+}
+## arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ecr:GetAuthorizationToken",
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:GetRepositoryPolicy",
+                "ecr:DescribeRepositories",
+                "ecr:ListImages",
+                "ecr:DescribeImages",
+                "ecr:BatchGetImage",
+                "ecr:GetLifecyclePolicy",
+                "ecr:GetLifecyclePolicyPreview",
+                "ecr:ListTagsForResource",
+                "ecr:DescribeImageScanFindings"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+## arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "WorkerNodePermissions",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeInstanceTypes",
+                "ec2:DescribeRouteTables",
+                "ec2:DescribeSecurityGroups",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeVolumes",
+                "ec2:DescribeVolumesModifications",
+                "ec2:DescribeVpcs",
+                "eks:DescribeCluster",
+                "eks-auth:AssumeRoleForPodIdentity"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+

@@ -1,0 +1,42 @@
+== date 2026-12-14T11:42:30Z
+== identity used on the server
+{
+    "UserId": "AROATMITKRDMRYA5KM7RY:i-0d1d2fdb8f3022ebc",
+    "Account": "232505641177",
+    "Arn": "arn:aws:sts::232505641177:assumed-role/LabRole/i-0d1d2fdb8f3022ebc"
+}
+== access keys on the server? (expect: none)
+0
+cli
+== ALLOWED 1: list bucket
+                           PRE photos/
+                           PRE reports/
+RESULT: allowed (as expected)
+== ALLOWED 2: write and read an object
+Completed 30 Bytes/30 Bytes (573 Bytes/s) with 1 file(s) remainingupload: ../../tmp/iam-test.txt to s3://inventory-mgr-232505641177-29893/tests/iam-test.txt
+iam test 2026-12-14T11:42:32Z
+RESULT: allowed (as expected)
+== DENIED: create an IAM user (expect AccessDenied)
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateUser operation: User: arn:aws:sts::232505641177:assumed-role/LabRole/i-0d1d2fdb8f3022ebc is not authorized to perform: iam:CreateUser on resource: arn:aws:iam::232505641177:user/denied-test-user because no identity-based policy allows the iam:CreateUser action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/8ht95whkdmlfb1gbuupzaih1y for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 8ht95whkdmlfb1gbuupzaih1y
+RESULT: denied (as expected)
+== role policy for the permission matrix (may be denied in the lab)
+LabRole
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "c234022a5883450l19133604t1w232505641177-VocLabPolicy2-qlqafGdagh2A",
+            "PolicyArn": "arn:aws:iam::232505641177:policy/c234022a5883450l19133604t1w232505641177-VocLabPolicy2-qlqafGdagh2A"
+        },
+        {
+            "PolicyName": "c234022a5883450l19133604t1w232505641177-VocLabPolicy3-zs4e6RInIt6a",
+            "PolicyArn": "arn:aws:iam::232505641177:policy/c234022a5883450l19133604t1w232505641177-VocLabPolicy3-zs4e6RInIt6a"
+        },
+        {
+            "PolicyName": "c234022a5883450l19133604t1w232505641177-VocLabPolicy1-idpx8GuQZqaA",
+            "PolicyArn": "arn:aws:iam::232505641177:policy/c234022a5883450l19133604t1w232505641177-VocLabPolicy1-idpx8GuQZqaA"
+        },
+        {
+{
+    "PolicyNames": []
+}

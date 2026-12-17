@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/
+*.pem
+aws/state.env
+aws/app_logins.txt
+dist/

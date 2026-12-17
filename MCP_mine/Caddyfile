@@ -1,0 +1,12 @@
+{$MCP_DOMAIN} {
+	handle /mcp* {
+		reverse_proxy mcp:8001
+	}
+	# the JSON API is internal only
+	handle /api/* {
+		respond 404
+	}
+	handle {
+		reverse_proxy app:8000
+	}
+}

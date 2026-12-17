@@ -1,0 +1,41 @@
+﻿Milestone B - local multi-container system running (captured 2026-12-14T15:43:20)
+
+== docker compose ps (both services healthy, database has no published port)
+NAME                IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+milestone_b-app-1   milestone_b-app      "gunicorn --preload …"   app       12 seconds ago   Up 6 seconds (healthy)    0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+milestone_b-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        12 seconds ago   Up 12 seconds (healthy)   5432/tcp
+
+== curl http://localhost:8080/health
+{"status":"ok"}
+
+
+== is the database port published on the host? (expect: nothing)
+(not published: 'docker compose port db 5432' returns an empty port, ':0')
+== app image
+milestone_b-app  223MB
+
+== last log lines of the app
+app-1  | 2026-12-14 13:43:14,627 INFO database ready
+app-1  | [2026-12-14 13:43:14 +0000] [1] [INFO] Starting gunicorn 22.0.0
+app-1  | [2026-12-14 13:43:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+app-1  | [2026-12-14 13:43:14 +0000] [1] [INFO] Using worker: sync
+app-1  | [2026-12-14 13:43:14 +0000] [7] [INFO] Booting worker with pid: 7
+app-1  | [2026-12-14 13:43:14 +0000] [8] [INFO] Booting worker with pid: 8
+
+== vertical slice test (create item with photo, retrieve it, roles, CSV, port 5432 closed)
+[PASS] T2 health endpoint {"status":"ok"}
+[PASS] bad login rejected 
+[PASS] staff login 
+[PASS] T1 create item (workflow 1) http://localhost:8080/items/7
+[PASS] photo stored and served 
+[PASS] T1 retrieve via search 
+[PASS] quantity +10 
+[PASS] removing more than stock rejected 
+[PASS] low-stock CSV report 
+[PASS] manager downloads report 
+[PASS] manager cannot add items (403) status=403
+[PASS] anonymous redirected to login http://localhost:8080/login
+[PASS] T6 database port 5432 not reachable from host 
+
+13/13 checks passed
+

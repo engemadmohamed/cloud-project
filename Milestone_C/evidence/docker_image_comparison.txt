@@ -1,0 +1,18 @@
+﻿Docker image comparison - 2026-12-14T14:15:50 - same app code and requirements.txt, Docker Docker version 29.10.1, build c48360f
+
+Variant                         SizeMB ColdBuild_s RebuildAfterCodeChange_s RunsAs 
+-------                         ------ ----------- ------------------------ ------ 
+A-full-singlestage-root           1630       184.3                      1.8 root   
+B-slim-singlestage-root            254        55.7                      2.1 root   
+C-final-multistage-slim-nonroot    258        33.1                      1.5 appuser
+
+
+
+
+Notes:
+- SizeMB = Docker image size in MiB (docker image inspect). ColdBuild = docker build --no-cache with the base image already pulled.
+  RebuildAfterCodeChange = rebuild with warm cache after appending one line to app/app.py.
+- Cold build times include network/pip download time and vary between runs: treat them as indicative only, not exact.
+- Result: the slim base image gives the big saving (-84%). Multi-stage did not make this image smaller (+4 MB) because psycopg[binary]
+  and boto3 install as wheels without compilers; its benefits here are the non-root user and a clean separation of build and runtime.
+

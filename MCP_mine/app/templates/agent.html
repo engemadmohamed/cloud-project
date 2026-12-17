@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>AI assistant</h2>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input name="prompt" required maxlength="500" value="{{ prompt }}" placeholder="Which items are low? Add 5 to the first one">
+  <button>Ask</button>
+</form>
+{% if answer %}<p style="white-space: pre-wrap">{{ answer }}</p>{% endif %}
+{% if tools %}<p><small>Tools discovered from MCP: {{ tools|join(', ') }}</small></p>{% endif %}
+<ol>
+{% for s in steps %}<li><b>{{ s.tool }}</b> <code>{{ s.args|tojson }}</code> ({{ 'ok' if s.ok else 'error' }})<br><small>{{ s.result }}</small></li>{% endfor %}
+</ol>
+{% endblock %}

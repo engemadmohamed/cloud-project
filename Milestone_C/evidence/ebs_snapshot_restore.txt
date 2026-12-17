@@ -1,0 +1,42 @@
+== date 2026-12-14T11:45:58Z  volume=vol-000a24b1b27f508b5  instance=i-0d1d2fdb8f3022ebc
+== 1. marker file on the data volume
+restore-test written 2026-12-14T11:45:59Z
+== 2. create snapshot
+snapshot snap-0455300efccbaf4dd (waiting until completed)
+-------------------------------------------------
+|               DescribeSnapshots               |
++---------+-------------------------------------+
+|  Id     |  snap-0455300efccbaf4dd             |
+|  Size   |  8                                  |
+|  Started|  2026-12-14T11:46:00.803000+00:00   |
+|  State  |  completed                          |
++---------+-------------------------------------+
+== 3. restore: new volume from the snapshot
+restored volume vol-0115f72225b574e9c attached as /dev/sdg
+== 4. mount the restored volume read-only and check the data
+restored disk: /dev/nvme1n1
+mount: /mnt/restore: /dev/nvme1n1 already mounted on /data.
+== date 2026-12-14T11:53:47Z  volume=vol-000a24b1b27f508b5  instance=i-0d1d2fdb8f3022ebc  resume: SNAP=snap-0455300efccbaf4dd RVOL=vol-0115f72225b574e9c
+-------------------------------------------------
+|               DescribeSnapshots               |
++---------+-------------------------------------+
+|  Id     |  snap-0455300efccbaf4dd             |
+|  Size   |  8                                  |
+|  Started|  2026-12-14T11:46:00.803000+00:00   |
+|  State  |  completed                          |
++---------+-------------------------------------+
+restored volume vol-0115f72225b574e9c is attached as /dev/sdg
+== 4. mount the restored volume read-only and check the data
+root disk: /dev/nvme0n1   data disk: /dev/nvme1n1   restored disk: /dev/nvme2n1
+--- marker file on the RESTORED volume:
+restore-test written 2026-12-14T11:45:59Z
+--- database files on the RESTORED volume:
+PG_VERSION
+base
+global
+pg_commit_ts
+pg_dynshmem
+RESULT: snapshot snap-0455300efccbaf4dd restored to volume vol-0115f72225b574e9c and the data was verified
+== 5. the restored volume is now detached and deleted by the cleanup step below
+== cleanup: detach and delete restored volume vol-0115f72225b574e9c (snapshot is kept)
+restored volume deleted

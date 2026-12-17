@@ -1,0 +1,15 @@
+﻿[PASS] T2 health endpoint {"status":"ok"}
+[PASS] bad login rejected 
+[PASS] staff login 
+[PASS] T1 create item (workflow 1) http://localhost:8080/items/6
+[PASS] photo stored and served 
+[PASS] T1 retrieve via search 
+[PASS] quantity +10 
+[PASS] removing more than stock rejected 
+[PASS] low-stock CSV report 
+[PASS] manager downloads report 
+[PASS] manager cannot add items (403) status=403
+[PASS] anonymous redirected to login http://localhost:8080/login
+[PASS] T6 database port 5432 not reachable from host 
+
+13/13 checks passed

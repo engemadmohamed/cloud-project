@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Stock</h1>
+<form method="get" class="filters">
+  <input name="q" value="{{ q }}" placeholder="Search by name">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in cats %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}
+  </select>
+  <button>Search</button>
+</form>
+<table>
+  <tr><th>Name</th><th>Category</th><th>Quantity</th><th>Location</th></tr>
+  {% for i in items %}
+  <tr class="{{ 'low' if i.quantity <= i.min_quantity }}">
+    <td><a href="{{ url_for('item_view', item_id=i.id) }}">{{ i.name }}</a></td>
+    <td>{{ i.category }}</td>
+    <td>{{ i.quantity }}{% if i.quantity <= i.min_quantity %} (low){% endif %}</td>
+    <td>{{ i.location }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No items found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

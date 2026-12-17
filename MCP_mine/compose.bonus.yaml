@@ -1,0 +1,33 @@
+# docker compose -f compose.yaml -f compose.bonus.yaml up -d --build
+services:
+  app:
+    ports: !reset []
+    environment:
+      BONUS_ENABLED: "1"
+      API_TOKENS: ${API_TOKENS:?set API_TOKENS in .env}
+      MCP_URL: http://mcp:8001/mcp
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AGENT_MODEL: ${AGENT_MODEL:-gemini-3.5-flash-lite}
+  mcp:
+    build: ./mcp_server
+    restart: unless-stopped
+    depends_on:
+      app: {condition: service_healthy}
+    environment:
+      APP_API_URL: http://app:8000
+      MCP_DOMAIN: ${MCP_DOMAIN:?set MCP_DOMAIN in .env}
+    networks: [backend]
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      mcp: {condition: service_healthy}
+    environment:
+      MCP_DOMAIN: ${MCP_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks: [backend]
+volumes:
+  caddy_data:

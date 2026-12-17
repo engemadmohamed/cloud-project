@@ -1,0 +1,66 @@
+== date 2026-12-14T11:59:25Z
+
+######## T3: data survives container recreation
+items before: 7
+db files live on the EBS volume:
+/dev/nvme1n1    8.0G  137M  7.9G   2% /data
+PG_VERSION
+base
+global
+ Container inventory-app-1  Stopping
+ Container inventory-app-1  Stopped
+ Container inventory-app-1  Removing
+ Container inventory-app-1  Removed
+ Container inventory-db-1  Stopping
+ Container inventory-db-1  Stopped
+ Container inventory-db-1  Removing
+ Container inventory-db-1  Removed
+ Network inventory_backend  Removing
+ Network inventory_backend  Removed
+containers removed:
+0
+ Network inventory_backend  Creating
+ Network inventory_backend  Created
+ Container inventory-db-1  Creating
+ Container inventory-db-1  Created
+ Container inventory-app-1  Creating
+ Container inventory-app-1  Created
+ Container inventory-db-1  Starting
+ Container inventory-db-1  Started
+ Container inventory-db-1  Waiting
+ Container inventory-db-1  Healthy
+ Container inventory-app-1  Starting
+ Container inventory-app-1  Started
+items after recreation: 7
+
+######## T8a: simulated failure (container stopped)
+--- symptom: health check from the server
+HTTP 000
+app unreachable
+--- diagnosis: docker ps -a
+NAMES             STATUS
+inventory-app-1   Exited (0) Less than a second ago
+inventory-db-1    Up 22 seconds (healthy)
+--- diagnosis: last log lines
+127.0.0.1 - - [14/Dec/2026:11:59:48 +0000] "GET /health HTTP/1.1" 200 16 "-" "Python-urllib/3.12"
+[2026-12-14 11:59:48 +0000] [1] [INFO] Handling signal: term
+[2026-12-14 11:59:48 +0000] [7] [INFO] Worker exiting (pid: 7)
+[2026-12-14 11:59:48 +0000] [8] [INFO] Worker exiting (pid: 8)
+[2026-12-14 11:59:49 +0000] [1] [INFO] Shutting down: Master
+--- recovery: docker compose up -d
+ Container inventory-db-1  Running
+ Container inventory-app-1  Created
+ Container inventory-db-1  Waiting
+ Container inventory-db-1  Healthy
+ Container inventory-app-1  Starting
+ Container inventory-app-1  Started
+{"status":"ok"}
+
+NAMES             STATUS
+inventory-app-1   Up 18 seconds (healthy)
+inventory-db-1    Up 41 seconds (healthy)
+
+######## resource usage after recovery
+NAME              CPU %     MEM USAGE / LIMIT
+inventory-app-1   0.01%     45.13MiB / 913.1MiB
+inventory-db-1    0.02%     19.78MiB / 913.1MiB

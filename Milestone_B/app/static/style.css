@@ -1,0 +1,20 @@
+body { font-family: Arial, sans-serif; margin: 0; color: #222; background: #f6f6f6; }
+header { background: #1f3b63; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; margin-right: 14px; }
+.brand { font-weight: bold; font-size: 18px; }
+main { max-width: 860px; margin: 20px auto; padding: 0 16px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+tr.low td { background: #fdecea; }
+.card { background: #fff; padding: 16px; border: 1px solid #ddd; max-width: 460px; }
+.card label { display: block; margin-bottom: 10px; }
+.card input:not([type=file]) { display: block; width: 100%; padding: 6px; box-sizing: border-box; }
+.filters { margin-bottom: 12px; }
+.filters input, .filters select { padding: 6px; }
+button { padding: 6px 12px; cursor: pointer; }
+form.inline { display: inline; }
+form.inline label { display: inline; }
+.who { margin-right: 8px; }
+.flash { background: #fff3cd; border: 1px solid #e0c97a; padding: 8px; }
+.photo { max-width: 260px; display: block; margin-bottom: 10px; }
+.hint { color: #666; font-size: 13px; }

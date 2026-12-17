@@ -1,0 +1,29 @@
+﻿# Test report (T1 to T8)
+
+All tests were run on **2026-12-14** in the AWS Academy Learner Lab (us-east-1), on one t3.micro EC2 instance
+(`i-0d1d2fdb8f3022ebc`), unless another place is written. Evidence files are in `evidence/`. Console screenshots are in `evidence/screenshots/` (copies with the account header covered are in `for_submission_header_covered/`).
+
+| ID | Goal | Steps / input | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|---|---|
+| T1 | User reaches the deployed app and finishes a workflow | Open `http://<EC2 IP>`, log in as `staff1`, add an item with a photo, open it, export the low-stock report; log in as `manager1` and check there is no "Add item" | Pages load over the public IP; item and photo saved; CSV downloads; manager cannot add | Workflow worked; photos found in S3 (`photos/`), report CSV downloaded; `curl http://<IP>/health` returned `{"status":"ok"}` HTTP 200 | Pass | `aws_cli_operations.txt`, `network_tests.txt`, `screenshots/T1_app_on_ec2_item_page.png`, `screenshots/T4_report_csv_downloaded.png`, `screenshots/R1_ec2_instance_running.png` |
+| T2 | Two Compose services cooperate; status, logs, health | `docker ps`, `docker logs`, app container connects to `db:5432` | Both `healthy`; app reaches db over the Compose network | Both `healthy`; `connected to db:5432`; access log lines visible | Pass | `network_tests.txt`, `persistence_and_failure.txt` |
+| T3 | Data survives container recreation and EC2 stop/start | Count items (7); `docker compose down` then `up`; then stop and start the instance | Same count; `/data` mounted again; containers back without manual action | 7 before and after recreation; after stop/start the IP changed 54.158.27.180 to 54.166.156.22, `/data` remounted, both containers `healthy`, 7 items | Pass | `persistence_and_failure.txt`, `ec2_stop_start.txt` (copy this file from CloudShell into `evidence/`) |
+| T4 | S3 version history and controlled access | Export the report twice; list versions; check Block Public Access; look at photo URL | At least 2 versions; public access blocked; URL is presigned with a short expiry | 2 versions of `reports/low-stock.csv` (one latest, one older); all 4 Block Public Access settings `true`; versioning `Enabled`; photo URL `X-Amz-Expires=300` in the offline test | Pass | `aws_cli_operations.txt`, `offline_s3_logic_test.txt`, `screenshots/T4_photo_via_s3_presigned_url.webp`, `screenshots/R5_s3_versions.png`, `screenshots/R5_s3_versioning.png`, `screenshots/R5_s3_block_public_access.png` |
+| T5 | EBS snapshot and restore | Write marker file, create snapshot, create volume from it, mount read-only, read marker and DB files, delete restored volume | Marker and DB files present on the restored volume | Snapshot `snap-0455300efccbaf4dd` completed; restored volume showed `restore-test written 2026-12-14T11:45:59Z` and `PG_VERSION`, `base`, `global`...; volume then deleted. (First attempt failed because our script mounted the wrong disk; fixed and resumed with the same snapshot) | Pass | `ebs_snapshot_restore.txt` (contains both attempts), `screenshots/R4_ebs_snapshot.png`, `screenshots/R4_ebs_volume.png` |
+| T6 | Network boundary and IAM | Allowed: `curl /health`, app to db. Blocked: 5432 from internet, SSH from unauthorised IP, 5432 not published. IAM: S3 allowed, `iam:CreateUser` denied | 2 allowed paths work, 3 blocked paths fail, IAM denial | All as expected; `AccessDenied` for `iam:CreateUser` | Pass | `network_tests.txt`, `iam_tests.txt`, `labrole_policy_denied.txt` |
+| T7 | AWS CLI and a reusable script | `bash 07_cli_operations.sh` | Read-only report on EC2, EBS and S3, exits 0 | `failed commands: 0`; shows instance, volume, versioning, public access block, photos, report versions | Pass | `aws_cli_operations.txt` |
+| T8 | Operational failure, diagnosis, recovery | (a) `docker stop` the app, check symptom, logs, recover with `compose up -d`. (b) `kill -9` the app process and watch the restart policy | (a) health fails then recovers; (b) container restarts by itself | (a) HTTP 000 then `{"status":"ok"}`, `Exited (0)` seen in `docker ps -a`. (b) RestartCount 0 then 1, healthy again without a manual command | Pass | `persistence_and_failure.txt`, `crash_restart.txt` |
+
+## Other tests (local, before AWS)
+| Test | Result | Evidence |
+|---|---|---|
+| `tests/vertical_slice.py` against the local stack (create/retrieve item, photo, quantity rules, CSV, roles, CSRF, port 5432 not published) | 13 of 13 passed | `local_vertical_slice_test.txt` |
+| `tests/test_s3_storage.py` (fake S3 with moto: random photo key, content type, presigned expiry, non-image rejected, 2 report versions) | 6 of 6 passed. This only checks our code logic, not real AWS | `offline_s3_logic_test.txt` |
+
+## Problems we hit and fixed (honest log)
+1. **Old zip deployed twice.** The re-uploaded `Milestone_C.zip` did not replace the old one in CloudShell, so the first redeploy used old code (Docker said `CACHED`, same image ID). Fixed by deleting the old zip first and checking the file list.
+2. **Snapshot test mounted the wrong disk.** Our script computed the data disk wrongly because `/data` is a whole disk without partitions. Fixed in `06_snapshot_restore.sh`; it also now deletes the restored volume even when a step fails.
+3. **Persistence script stopped early.** `docker compose exec` read the rest of the script from SSH's input. Fixed with `</dev/null`.
+4. **`docker kill` did not trigger the restart policy.** In our first attempt the container stayed down and RestartCount stayed 0 (the Docker docs say manually stopped containers are not restarted; they do not mention `kill`, so this is what we observed). We simulated a real crash with `kill -9` on the host PID (`11_crash_restart.sh`).
+5. **404 on `/items/`.** That address is not a page; we added a redirect to the stock list.
+

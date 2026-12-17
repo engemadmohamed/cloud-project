@@ -1,0 +1,36 @@
+== date 2026-12-14T11:42:38Z  target 54.158.27.180
+== security group rules (note: no 5432)
+[
+    {
+        "Port": 80,
+        "Cidr": [
+            "0.0.0.0/0"
+        ]
+    },
+    {
+        "Port": 22,
+        "Cidr": [
+            "154.239.85.19/32",
+            "44.197.196.95/32"
+        ]
+    }
+]
+
+== ALLOWED 1: curl http://54.158.27.180/health
+{"status":"ok"}
+
+HTTP 200
+
+== ALLOWED 2: app container -> db:5432 over the Compose network
+connected to db:5432
+
+== BLOCKED 1: 54.158.27.180:5432 from the internet (expect timeout)
+RESULT: blocked (connection timed out / refused) - as expected
+
+== BLOCKED 3: is 5432 published on the host? (expect nothing listening on 5432)
+0
+
+== BLOCKED 2: SSH from an unauthorised source
+removed SSH rule for 44.197.196.95/32, waiting 5 s
+RESULT: blocked (SSH timed out) - as expected
+SSH rule for 44.197.196.95/32 restored

@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # Locally this is a named Docker volume. On EC2, set DB_DATA_PATH=/data/postgres
+      # in .env and it becomes a bind mount on the EBS volume.
+      - ${DB_DATA_PATH:-pgdata}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+    # no "ports:" on purpose: the database is reachable only from the compose network
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST: db
+      STAFF_PASSWORD: ${STAFF_PASSWORD}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      S3_BUCKET: ${S3_BUCKET:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      # no AWS keys here on purpose: on EC2 boto3 uses the instance role
+    volumes:
+      # Locally a named volume; on EC2 set UPLOAD_PATH=/data/uploads (EBS bind mount)
+      - ${UPLOAD_PATH:-uploads}:/app/uploads
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    networks: [backend]
+
+networks:
+  backend:
+
+volumes:
+  pgdata:
+  uploads:

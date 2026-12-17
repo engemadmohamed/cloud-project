@@ -1,0 +1,8 @@
+﻿[PASS] photo key is random and under photos/
+[PASS] photo stored with image content type
+[PASS] presigned URL has the short expiry
+[PASS] non-image upload rejected
+[PASS] overwriting the report keeps 2 versions
+[PASS] report URL forces download
+
+6/6 checks passed

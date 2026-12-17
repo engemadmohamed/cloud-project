@@ -1,0 +1,27 @@
+# secrets and local state: never commit
+.env
+*.pem
+state.env
+app_logins.txt
+
+# build leftovers
+dist/
+*.zip
+__pycache__/
+*.pyc
+data/
+check_report.pdf
+rp*.png
+
+# The original console screenshots show the AWS account header (account id, user email).
+# Only the covered copies in for_submission_header_covered/ and the screenshots without a header are published.
+Milestone_C/evidence/screenshots/*.png
+!Milestone_C/evidence/screenshots/T1_app_on_ec2_item_page.png
+!Milestone_C/evidence/screenshots/T4_report_csv_downloaded.png
+!Milestone_C/evidence/screenshots/R8_lab_credit.png
+
+# submission package and internal study guide are not pushed
+Submission/
+
+# bonus: MCP tokens created in CloudShell
+mcp_tokens.txt

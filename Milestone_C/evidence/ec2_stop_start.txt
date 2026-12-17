@@ -1,0 +1,37 @@
+== date 2026-12-14T12:24:21Z  instance=i-0d1d2fdb8f3022ebc
+before stop: public IP 54.158.27.180, items in the database: 7
+/dev/nvme1n1    8.0G  137M  7.9G   2% /data
+
+== stopping the instance
+stopping
+-------------------------
+|   DescribeInstances   |
++-----------+-----------+
+| PublicIp  |   State   |
++-----------+-----------+
+|  None     |  stopped  |
++-----------+-----------+
+volume while the instance is stopped (data volume still exists, still attached):
+------------------------------------------------------------
+|                      DescribeVolumes                     |
++----------------------+-------------------------+---------+
+|       Attached       |           Id            |  State  |
++----------------------+-------------------------+---------+
+|  i-0d1d2fdb8f3022ebc |  vol-000a24b1b27f508b5  |  in-use |
++----------------------+-------------------------+---------+
+
+== starting the instance
+pending
+public IP before: 54.158.27.180   public IP now: 54.166.156.22   (CHANGED)
+
+== after the restart (nothing was started by hand)
+/dev/nvme1n1    8.0G  137M  7.9G   2% /data
+uptime: up 0 minutes
+NAMES             STATUS
+inventory-app-1   Up 33 seconds (healthy)
+inventory-db-1    Up 33 seconds (healthy)
+items after restart: 7 (before: 7)
+{"status":"ok"}
+
+RESULT: data survived the EC2 stop/start
+NOTE: the app is now at http://54.166.156.22  (the public IP changed after the restart: record it)
